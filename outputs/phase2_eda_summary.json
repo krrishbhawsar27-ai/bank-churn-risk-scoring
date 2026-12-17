@@ -1,0 +1,212 @@
+{
+  "audit": {
+    "rows": 10000,
+    "columns": 14,
+    "total_nulls": 0,
+    "unique_years": [
+      2025
+    ],
+    "is_year_constant_2025": true,
+    "overall_churn_rate_pct": 20.37,
+    "retained_count": 7963,
+    "churned_count": 2037
+  },
+  "segmented_churn": {
+    "Geography": [
+      {
+        "segment": "France",
+        "customers": 5014,
+        "churned": 810,
+        "churn_rate_pct": 16.15
+      },
+      {
+        "segment": "Germany",
+        "customers": 2509,
+        "churned": 814,
+        "churn_rate_pct": 32.44
+      },
+      {
+        "segment": "Spain",
+        "customers": 2477,
+        "churned": 413,
+        "churn_rate_pct": 16.67
+      }
+    ],
+    "NumOfProducts": [
+      {
+        "segment": "1.0",
+        "customers": 5084,
+        "churned": 1409,
+        "churn_rate_pct": 27.71
+      },
+      {
+        "segment": "2.0",
+        "customers": 4590,
+        "churned": 348,
+        "churn_rate_pct": 7.58
+      },
+      {
+        "segment": "3.0",
+        "customers": 266,
+        "churned": 220,
+        "churn_rate_pct": 82.71
+      },
+      {
+        "segment": "4.0",
+        "customers": 60,
+        "churned": 60,
+        "churn_rate_pct": 100.0
+      }
+    ],
+    "IsActiveMember": [
+      {
+        "segment": "0.0",
+        "customers": 4849,
+        "churned": 1302,
+        "churn_rate_pct": 26.85
+      },
+      {
+        "segment": "1.0",
+        "customers": 5151,
+        "churned": 735,
+        "churn_rate_pct": 14.27
+      }
+    ],
+    "Gender": [
+      {
+        "segment": "Female",
+        "customers": 4543,
+        "churned": 1139,
+        "churn_rate_pct": 25.07
+      },
+      {
+        "segment": "Male",
+        "customers": 5457,
+        "churned": 898,
+        "churn_rate_pct": 16.46
+      }
+    ],
+    "IsZeroBalance": [
+      {
+        "segment": "0.0",
+        "customers": 6383,
+        "churned": 1537,
+        "churn_rate_pct": 24.08
+      },
+      {
+        "segment": "1.0",
+        "customers": 3617,
+        "churned": 500,
+        "churn_rate_pct": 13.82
+      }
+    ]
+  },
+  "cohort_distributions": {
+    "Age": {
+      "retained": {
+        "mean": 37.41,
+        "median": 36.0,
+        "std": 10.13,
+        "min": 18.0,
+        "max": 92.0
+      },
+      "churned": {
+        "mean": 44.84,
+        "median": 45.0,
+        "std": 9.76,
+        "min": 18.0,
+        "max": 84.0
+      }
+    },
+    "Balance": {
+      "retained": {
+        "mean": 72745.3,
+        "median": 92072.68,
+        "std": 62848.04,
+        "min": 0.0,
+        "max": 221532.8
+      },
+      "churned": {
+        "mean": 91108.54,
+        "median": 109349.29,
+        "std": 58360.79,
+        "min": 0.0,
+        "max": 250898.09
+      }
+    },
+    "CreditScore": {
+      "retained": {
+        "mean": 651.85,
+        "median": 653.0,
+        "std": 95.65,
+        "min": 405.0,
+        "max": 850.0
+      },
+      "churned": {
+        "mean": 645.35,
+        "median": 646.0,
+        "std": 100.32,
+        "min": 350.0,
+        "max": 850.0
+      }
+    },
+    "EstimatedSalary": {
+      "retained": {
+        "mean": 99738.39,
+        "median": 99645.04,
+        "std": 57405.59,
+        "min": 90.07,
+        "max": 199992.48
+      },
+      "churned": {
+        "mean": 101465.68,
+        "median": 102460.84,
+        "std": 57912.42,
+        "min": 11.58,
+        "max": 199808.1
+      }
+    }
+  },
+  "multicollinearity": {
+    "max_predictor_pearson_abs": {
+      "pair": [
+        "Balance",
+        "NumOfProducts"
+      ],
+      "value": 0.3042
+    },
+    "max_predictor_spearman_abs": {
+      "pair": [
+        "Balance",
+        "NumOfProducts"
+      ],
+      "value": 0.3166
+    },
+    "target_pearson": {
+      "CreditScore": -0.0271,
+      "Age": 0.2853,
+      "Tenure": -0.014,
+      "Balance": 0.1185,
+      "NumOfProducts": -0.0478,
+      "HasCrCard": -0.0071,
+      "IsActiveMember": -0.1561,
+      "EstimatedSalary": 0.0121
+    },
+    "target_spearman": {
+      "CreditScore": -0.0233,
+      "Age": 0.324,
+      "Tenure": -0.014,
+      "Balance": 0.1111,
+      "NumOfProducts": -0.1253,
+      "HasCrCard": -0.0071,
+      "IsActiveMember": -0.1561,
+      "EstimatedSalary": 0.0121
+    }
+  },
+  "generated_plots": [
+    "C:\\Users\\KRRISH\\Pictures\\Antigravity\\bank-churn-risk-scoring\\outputs\\eda_plots\\01_segmented_churn_rates.png",
+    "C:\\Users\\KRRISH\\Pictures\\Antigravity\\bank-churn-risk-scoring\\outputs\\eda_plots\\02_distributions_violin_box.png",
+    "C:\\Users\\KRRISH\\Pictures\\Antigravity\\bank-churn-risk-scoring\\outputs\\eda_plots\\03_distributions_kde.png",
+    "C:\\Users\\KRRISH\\Pictures\\Antigravity\\bank-churn-risk-scoring\\outputs\\eda_plots\\04_correlation_heatmaps.png"
+  ]
+}

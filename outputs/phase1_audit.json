@@ -1,0 +1,42 @@
+{
+  "phase": "Phase 1 - Workspace Scaffolding & Data Ingestion",
+  "status": "PASSED",
+  "package_versions": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0",
+    "plotly": "7.2.0",
+    "joblib": "1.6.0"
+  },
+  "dataset_audit": {
+    "data_path": "C:\\Users\\KRRISH\\Pictures\\Antigravity\\bank-churn-risk-scoring\\data\\European_Bank.csv",
+    "shape": [
+      10000,
+      14
+    ],
+    "missing_columns": [],
+    "extra_columns": [],
+    "null_count": 0,
+    "unique_customer_ids": 10000,
+    "unique_years": [
+      2025
+    ],
+    "churn_counts": {
+      "0": 7963,
+      "1": 2037
+    },
+    "churn_rate": 0.2037,
+    "checks": {
+      "row_count_matches": true,
+      "col_count_matches": true,
+      "exact_columns_match": true,
+      "zero_nulls": true,
+      "unique_customer_ids": true,
+      "constant_year_2025": true
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "phase": "Phase 5 - Risk Scoring Framework & Retention Rules",
+  "status": "PASSED",
+  "total_accounts_scored": 10000,
+  "mean_churn_probability": 0.2056,
+  "tier_breakdown": [
+    {
+      "risk_tier": "Low Risk",
+      "operational_priority": "Standard Monitoring",
+      "account_count": 7765,
+      "portfolio_share_pct": 77.65,
+      "avg_predicted_prob": 0.091,
+      "actual_churn_count": 539,
+      "actual_churn_rate_pct": 6.94
+    },
+    {
+      "risk_tier": "Medium Risk",
+      "operational_priority": "Proactive Digital Nudge",
+      "account_count": 1328,
+      "portfolio_share_pct": 13.28,
+      "avg_predicted_prob": 0.4351,
+      "actual_churn_count": 667,
+      "actual_churn_rate_pct": 50.23
+    },
+    {
+      "risk_tier": "High Risk",
+      "operational_priority": "Immediate Intervention",
+      "account_count": 907,
+      "portfolio_share_pct": 9.07,
+      "avg_predicted_prob": 0.8509,
+      "actual_churn_count": 831,
+      "actual_churn_rate_pct": 91.62
+    }
+  ],
+  "high_risk_top_factor_distribution": {
+    "Age": 576,
+    "NumOfProducts": 276,
+    "Geography": 38,
+    "CreditScore": 8,
+    "Balance": 5,
+    "IsActiveMember": 3,
+    "TenureToAgeRatio": 1
+  },
+  "output_csv": "C:\\Users\\KRRISH\\Pictures\\Antigravity\\bank-churn-risk-scoring\\outputs\\customer_risk_scores.csv"
+}
