@@ -79,6 +79,7 @@ bank-churn-risk-scoring/
 │   └── European_Bank.csv              # Source dataset (10,000 rows, 14 columns)
 ├── docs/
 │   ├── EXECUTIVE_SUMMARY.md           # 1-page business ROI & internship summary
+│   ├── RESEARCH_PAPER.md              # Full detailed technical & empirical research paper
 │   ├── PHASE_1_GUIDE.md               # Phase 1 setup & schema verification guide
 │   ├── PHASE_2_GUIDE.md               # Phase 2 EDA findings & notebook guide
 │   ├── PHASE_3_GUIDE.md               # Phase 3 feature engineering & zero-leakage guide
