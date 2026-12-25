@@ -159,7 +159,7 @@ $$\tau^* = \arg\max_{\tau} \frac{2 \cdot \text{Precision}(\tau) \cdot \text{Reca
 
 ### 4.2 Candidate Model Configurations & Benchmark Results
 
-Four diverse classifier families configured for class imbalance were benchmarked:
+Four diverse classifier families configured for class imbalance were benchmarked (Table 4):
 1. **Logistic Regression:** `class_weight="balanced"`, `max_iter=1000`, `random_state=42`.
 2. **Random Forest:** `n_estimators=300`, `max_depth=12`, `min_samples_leaf=5`, `class_weight="balanced"`, `random_state=42`.
 3. **XGBoost:** `n_estimators=300`, `learning_rate=0.05`, `max_depth=4`, `subsample=0.8`, `colsample_bytree=0.8`, `scale_pos_weight=3.91`, `eval_metric="logloss"`, `random_state=42`.
@@ -172,6 +172,8 @@ Four diverse classifier families configured for class imbalance were benchmarked
 | LightGBM | `0.8543` | `0.6821` | `0.6161` (`0.5096`) | `0.8556` | `0.7006` | `0.6185` | `0.5720` / `0.6732` | `0.1221` |
 | **XGBoost (Base Winner)** | **`0.8605`** | **`0.6940`** | **`0.6265`** (`0.6049`) | **`0.8629`** | **`0.7132`** | **`0.6320`** | `0.6096` / `0.6560` | `0.1350` |
 
+*Table 4: Five-fold stratified CV and held-out test benchmarks across uncalibrated candidate models.*
+
 Tree ensembles decisively outperform the linear Logistic Regression baseline (`+0.088` test ROC-AUC and `+0.2472` test PR-AUC for XGBoost), confirming the importance of capturing non-linear interactions such as `NumOfProducts` and `Age`. XGBoost won on both 5-fold CV PR-AUC (`0.6940`) and CV ROC-AUC (`0.8605`).
 
 ### 4.3 Post-Hoc Probability Calibration Study
@@ -183,6 +185,8 @@ Although `scale_pos_weight=3.91` enhances minority-class gradient emphasis, it s
 | Uncalibrated XGBoost | `0.8605` | `0.6940` | `0.1332` | `0.8629` | `0.7132` | `0.6320` (`0.6049`) | `0.1350` | — |
 | Sigmoid (Platt Scaling) | `0.8617` | `0.6944` | `0.1045` | `0.8647` | `0.7170` | `0.6341` (`0.3389`) | `0.1014` | `0.2057` |
 | **Isotonic (Selected)** | `0.8610` | **`0.6946`** | **`0.1030`** | `0.8632` | `0.7169` | `0.6216` (`0.2729`) | **`0.0995`** | **`0.2042`** |
+
+*Table 5: Post-hoc 5-fold probability calibration comparison on the winning XGBoost model.*
 
 Selecting `isotonic` by lowest 5-fold CV Brier Score (`0.1030`) reduced held-out test Brier error by **$26.3\%$ relative** (`0.1350` $\to$ `0.0995`), slightly improved test ROC-AUC (`0.8629` $\to$ `0.8632`) and PR-AUC (`0.7132` $\to$ `0.7169`), and aligned the average predicted test probability (`0.2042`) almost identically with the ground-truth test churn rate (`0.2035`).
 
@@ -215,6 +219,8 @@ Table 6 lists the global mean absolute SHAP rankings across the $2{,}000$ held-o
 | `15` | `Geography_Spain` | `0.0178` | Encoded Geography |
 | `16` | `HasCrCard` | `0.0127` | Base Binary |
 
+*Table 6: Global mean absolute TreeSHAP feature importance across the 2,000 held-out test accounts.*
+
 Notably, four engineered features (`TenureToAgeRatio`, `BalanceToSalaryRatio`, `EngagementScore`, and `ProductsPerTenure`) all rank well above raw `Tenure` (`0.0246`) and raw `HasCrCard` (`0.0127`), demonstrating empirically that expressing tenure relative to customer age and combining engagement signals adds non-trivial predictive signal for gradient-boosted trees.
 
 ![Global SHAP Summary Plot](../outputs/shap_summary.png)
@@ -224,13 +230,15 @@ Notably, four engineered features (`TenureToAgeRatio`, `BalanceToSalaryRatio`, `
 
 ## 6. Risk Stratification & Retention Decision Engine (Pipeline 4)
 
-Pipeline 4 (`src/scoring.py`) operationalizes calibrated probabilities across all $10{,}000$ accounts in `European_Bank.csv`, assigning each customer a `Risk_Tier`, `Operational_Priority`, `Top_Risk_Factor` (the highest positive risk-increasing SHAP attribution formatted with raw account context), and `Recommended_Action`, exported sorted by descending risk to `outputs/customer_risk_scores.csv`.
+Pipeline 4 (`src/scoring.py`) operationalizes calibrated probabilities across all $10{,}000$ accounts in `European_Bank.csv`, assigning each customer a `Risk_Tier`, `Operational_Priority`, `Top_Risk_Factor` (the highest positive risk-increasing SHAP attribution formatted with raw account context), and `Recommended_Action`, exported sorted by descending risk to `outputs/customer_risk_scores.csv` (Table 7).
 
 | Risk Tier | Probability Band | Operational Priority | Portfolio Count (%) | Avg Predicted $\hat{p}$ | Actual Churned ($n$) | Realized Churn Rate | Recommended Bank Retention Action |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Low Risk** | $\hat{p} < 0.30$ | Standard Monitoring | `7,765` (`77.65%`) | `0.0910` | `539` | **`6.94%`** | Maintain automated digital newsletters and standard loyalty accrual; avoid unnecessary discount spend. |
 | **Medium Risk** | $0.30 \le \hat{p} < 0.65$ | Proactive Digital Nudge | `1,328` (`13.28%`) | `0.4351` | `667` | **`50.23%`** | Trigger personalized in-app product tips, cash-back activation prompts, or check-in reminders for inactive users. |
 | **High Risk** | $\hat{p} \ge 0.65$ | Immediate Intervention | `907` (`9.07%`) | `0.8509` | `831` | **`91.62%`** | Assign to Relationship Manager outbound queue; offer fee waivers, product restructuring (if 3+ products), or rate bonuses. |
+
+*Table 7: Risk-tier stratification and realized churn rates across all 10,000 portfolio accounts.*
 
 ### 6.1 Empirical Validation & Economic Impact
 
